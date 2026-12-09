@@ -42,3 +42,9 @@ Eternal Field DataEditor 是一個以 Python 和 PyQt6 編寫的桌面工具，�
 `.cdb` 是 SQLite 資料庫，使用 `datas` 和 `texts` 兩個資料表：`datas` 儲存卡片數值資料，`texts` 儲存卡名、描述及提示文字。卡片圖片與腳本目錄位於資料庫檔案旁的 `pics` 和 `script` 資料夾；腳本檔名使用 `c<卡片ID>.lua`。
 
 目前版本依照現行資料表欄位讀寫 `.cdb`，不會自動遷移舊版資料庫格式。操作資料庫前請先備份重要檔案。
+
+## 注意
+
+當前的 _function.txt 使用 dex 預設內容, 正式使用前應修改成正式版本。
+
+當前的 card_data.json 中 種族 與 字段 使用預設內容, 正式使用前應修改成正式版本。
