@@ -22,7 +22,7 @@ class CardDataSet:
             }
             if "mapping" in data_dict:  # 對於 from, race
                 fix_dict["mapping"] = data_dict["mapping"]
-            elif "range" in data_dict:  # 對於 life, atk, cost
+            elif "range" in data_dict:  # 對於 life, atk, move_point, cost
                 min, max = 0, 0
                 # range_key 為 min, max, 或是 顯示的 str, range_val 為實際值
                 for range_key, range_val in data_dict["range"].items():
@@ -65,7 +65,7 @@ class CardDataSet:
 
     def get_combobox_data(self, key: str) -> tuple[str, dict[str, str], str]:
         """
-        獲取用於 combobox 的信息 (life, cost, atk, from, race)\n
+        獲取用於 combobox 的信息 (life, cost, atk, move_point, from, race)\n
         返回: (title, mapping, default)\n
         mapping : 實際值的 str 為 key, 顯示的 str 為 val 的 dict\n
         default : 實際值的 str

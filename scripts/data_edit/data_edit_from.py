@@ -21,6 +21,7 @@ class DataEditFrom(QWidget):
     card_text: CardTextItem
     copy_card: dict[int, Card]
     update_past_txt = pyqtSignal(int)
+    open_script_editor = pyqtSignal(str)
 
     def __init__(self):
         super().__init__()
@@ -58,6 +59,7 @@ class DataEditFrom(QWidget):
             "background-color: #d9534f; color: black;",
         )
         shortcut = QShortcut(QKeySequence("Ctrl+S"), self)
+        shortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         shortcut.activated.connect(self.save_card)
         btn_frame.addStretch()
         # ---------------- 信號接收 ----------------
@@ -87,6 +89,7 @@ class DataEditFrom(QWidget):
         show_mons = bool(typ & TYPE_MONS) or show_illegal
         self.card_text.gene_desc.setVisible(show_mons)
         self.card_data.atk.setVisible(show_mons)
+        self.card_data.move_point.setVisible(show_mons)
         self.card_data.race.setVisible(show_mons)
         self.card_data.from_.setVisible(show_mons)
         self.card_data.moveset.setVisible(show_mons)
@@ -134,6 +137,9 @@ class DataEditFrom(QWidget):
             except Exception as e:
                 show.error(f"無法建立檔案 : {script_path}\n{e}")
                 return
+        if get_config().get_internal_script_editor():
+            self.open_script_editor.emit(script_path)
+            return
         try:
             system = platform.system()
             if system == "Windows":

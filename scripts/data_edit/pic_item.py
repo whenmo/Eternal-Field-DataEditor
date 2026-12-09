@@ -31,7 +31,7 @@ def _get_default_cover() -> QPixmap | None:
     if (pixmap := _new_pix_map(PATH_COVER)) is not None:
         return pixmap
     pixmap = QPixmap()
-    if pixmap.loadFromData(COVER_CODE, "PNG"):
+    if pixmap.loadFromData(COVER_CODE, "JPG"):
         return pixmap.scaled(
             SCALED_WIDTH,
             SCALED_HEIGHT,

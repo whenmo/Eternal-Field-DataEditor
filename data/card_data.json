@@ -63,6 +63,14 @@
             "max": "20"
         }
     },
+    "move_point": {
+        "display": "行動點",
+        "default": "0",
+        "range": {
+            "min": "0",
+            "max": "5"
+        }
+    },
     "from": {
         "display": "阵营",
         "default": "0x0",

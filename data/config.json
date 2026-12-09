@@ -1,8 +1,12 @@
 {
     "DATABASE_HISTORY": {
         "max_record": 10,
-        "history_paths": []
+        "history_paths": [
+            "C:/Users/KHUser/Documents/python/Eternal-Field-DataEditor/dist/zz.cdb"
+        ]
     },
-    "LUA_DEFAULT": "--{} {}\\nlocal cm, m = GetID()\\nfunction cm.initial_effect(c)\\n\\nend\\n",
-    "HIDE_ILLEGAL": 1
+    "LUA_DEFAULT": "--{} {}\nlocal cm, m = GetID()\nfunction cm.initial_effect(c)\n\nend\n",
+    "HIDE_ILLEGAL": 1,
+    "FONT_SIZE": 12,
+    "INTERNAL_SCRIPT_EDITOR": 1
 }

@@ -2,11 +2,27 @@ import os
 import json
 from scripts.global_set.app_set import PATH_CONFIG
 
+FONT_SIZE_MIN = 8
+FONT_SIZE_MAX = 24
+FONT_SIZE_DEFAULT = 12
+DEFAULT_LUA = (
+    "--{} {}\n"
+    "local cm, m = GetID()\n"
+    "function cm.initial_effect(c)\n\nend\n"
+)
+LEGACY_DEFAULT_LUA = (
+    r"--{} {}\n"
+    r"local cm, m = GetID()\n"
+    r"function cm.initial_effect(c)\n\nend\n"
+)
+
 _CONFIG_INSTANCE: dict | None = None
-_DEFAULT_CONFIG = {
+DEFAULT_CONFIG = {
     "DATABASE_HISTORY": {"max_record": 10, "history_paths": []},
-    "LUA_DEFAULT": "--{} {}\\nlocal cm, m = GetID()\\nfunction cm.initial_effect(c)\\n\\nend\\n",
+    "LUA_DEFAULT": DEFAULT_LUA,
     "HIDE_ILLEGAL": 1,
+    "FONT_SIZE": FONT_SIZE_DEFAULT,
+    "INTERNAL_SCRIPT_EDITOR": 0,
 }
 
 
@@ -69,6 +85,28 @@ class ConfigSet:
         self._data["HIDE_ILLEGAL"] = val
         self.save()
 
+    # ---------------- 字體大小 ----------------
+    def get_font_size(self) -> int:
+        """獲取字體大小，舊設定檔或無效值使用預設值"""
+        try:
+            size = int(self._data.get("FONT_SIZE", FONT_SIZE_DEFAULT))
+        except (TypeError, ValueError):
+            size = FONT_SIZE_DEFAULT
+        return max(FONT_SIZE_MIN, min(size, FONT_SIZE_MAX))
+
+    def set_font_size(self, size: int):
+        """設定字體大小"""
+        self._data["FONT_SIZE"] = max(FONT_SIZE_MIN, min(size, FONT_SIZE_MAX))
+        self.save()
+
+    # ---------------- 腳本編輯器 ----------------
+    def get_internal_script_editor(self) -> bool:
+        return self._data.get("INTERNAL_SCRIPT_EDITOR", 0) == 1
+
+    def set_internal_script_editor(self, enabled: bool):
+        self._data["INTERNAL_SCRIPT_EDITOR"] = 1 if enabled else 0
+        self.save()
+
 
 # 獲取 cardinfo.txt
 def get_config() -> ConfigSet:
@@ -77,7 +115,7 @@ def get_config() -> ConfigSet:
     if _CONFIG_INSTANCE is not None:
         return _CONFIG_INSTANCE
     if not os.path.exists(PATH_CONFIG):
-        _CONFIG_INSTANCE = ConfigSet(_DEFAULT_CONFIG)
+        _CONFIG_INSTANCE = ConfigSet(DEFAULT_CONFIG)
         return _CONFIG_INSTANCE
     try:
         with open(PATH_CONFIG, "r", encoding="utf-8") as f:
@@ -85,5 +123,5 @@ def get_config() -> ConfigSet:
             _CONFIG_INSTANCE = ConfigSet(config)
             return _CONFIG_INSTANCE
     except Exception:
-        _CONFIG_INSTANCE = ConfigSet(_DEFAULT_CONFIG)
+        _CONFIG_INSTANCE = ConfigSet(DEFAULT_CONFIG)
         return _CONFIG_INSTANCE

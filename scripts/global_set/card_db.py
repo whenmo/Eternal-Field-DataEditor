@@ -28,6 +28,7 @@ class Card:
     type: int = 0
     value: int = 0
     atk: int = 0
+    move_point: int = 0
     move: int = 0
     race: int = 0
     from_: int = 0
@@ -48,6 +49,7 @@ class Card:
             self.type,
             self.value,
             self.atk,
+            self.move_point,
             self.move,
             self.race,
             self.from_,
@@ -67,9 +69,10 @@ class Card:
         self.type = data_row[3]
         self.value = data_row[4]
         self.atk = data_row[5]
-        self.move = data_row[6]
-        self.race = data_row[7]
-        self.from_ = data_row[8]
+        self.move_point = data_row[6]
+        self.move = data_row[7]
+        self.race = data_row[8]
+        self.from_ = data_row[9]
 
     def load_edit_data(self, alias: int, data_lst: list[int]):
         self.alias = alias
@@ -77,9 +80,10 @@ class Card:
         self.type = data_lst[1]
         self.value = data_lst[2]
         self.atk = data_lst[3]
-        self.move = data_lst[4]
-        self.race = data_lst[5]
-        self.from_ = data_lst[6]
+        self.move_point = data_lst[4]
+        self.move = data_lst[5]
+        self.race = data_lst[6]
+        self.from_ = data_lst[7]
 
     def load_sql_text(self, text_row: list[str]):
         self.name = text_row[1]

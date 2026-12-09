@@ -18,6 +18,7 @@ class CardDataItem(QWidget):
     typ: TypeItem
     life: ComboboxItem
     atk: ComboboxItem
+    move_point: ComboboxItem
     cost: ComboboxItem
     from_: ComboboxItem
     race: ComboboxItem
@@ -39,6 +40,7 @@ class CardDataItem(QWidget):
         # 費用 & 攻擊力 & 陣營 & 種族
         self.cost = ComboboxItem(card_data.get_combobox_data("cost"), frame)
         self.atk = ComboboxItem(card_data.get_combobox_data("atk"), frame)
+        self.move_point = ComboboxItem(card_data.get_combobox_data("move_point"), frame)
         self.from_ = ComboboxItem(card_data.get_combobox_data("from"), frame)
         self.race = ComboboxItem(card_data.get_combobox_data("race"), frame)
         # 移動箭頭
@@ -56,6 +58,7 @@ class CardDataItem(QWidget):
         self.life.set_value(f"{life}")
         self.cost.set_value(f"{cost}")
         self.atk.set_value(f"{card.atk}")
+        self.move_point.set_value(f"{card.move_point}")
         self.race.set_value(f"0x{card.race:X}")
         self.from_.set_value(f"0x{card.from_:X}")
         self.moveset.load_card(card)
@@ -66,6 +69,7 @@ class CardDataItem(QWidget):
         self.cost.setVisible(not is_area or show_illegal)
         show_mons = card.is_type(TYPE_MONS) or show_illegal
         self.atk.setVisible(show_mons)
+        self.move_point.setVisible(show_mons)
         self.race.setVisible(show_mons)
         self.from_.setVisible(show_mons)
         self.moveset.setVisible(show_mons)
@@ -78,6 +82,7 @@ class CardDataItem(QWidget):
         self.life.clear()
         self.cost.clear()
         self.atk.clear()
+        self.move_point.clear()
         self.race.clear()
         self.from_.clear()
         self.moveset.clear()
@@ -88,7 +93,7 @@ class CardDataItem(QWidget):
         id, alias = self.code.get_code()
         return (id, alias)
 
-    # data list [ setcode, type, value, atk, move, race, from ]
+    # data list [ setcode, type, value, atk, move_point, move, race, from ]
     def get_data_list(self) -> list[int]:
         res_lst = [self.setcode.get_setcode()]
         typ = self.typ.get_type()
@@ -99,6 +104,7 @@ class CardDataItem(QWidget):
             value = self.cost.get_data()
         res_lst.append(value)
         res_lst.append(self.atk.get_data())
+        res_lst.append(self.move_point.get_data())
         res_lst.append(self.moveset.get_move())
         res_lst.append(self.race.get_data())
         res_lst.append(self.from_.get_data())

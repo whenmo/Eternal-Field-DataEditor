@@ -41,7 +41,6 @@ class HintSetTextArea(QPlainTextEdit):
         # 設定字體
         font = self.font()
         font.setFamily("Consolas")
-        font.setPointSize(10)
         self.setFont(font)
         # 開始打字的位置
         self.setViewportMargins(17, 0, 0, 0)

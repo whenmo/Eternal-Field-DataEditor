@@ -64,7 +64,6 @@ def new_btn(
     style = f"""
         QPushButton {{
             min-width: 100px;
-            font-size: 12px;
             {style}
         }}
     """
